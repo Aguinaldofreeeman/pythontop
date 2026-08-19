@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PythonQuest - Trilha com Soluções e Desenvolvimento</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --accent-blue: #38bdf8;
+            --accent-purple: #a855f7;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --easy-color: #22c55e;
+            --medium-color: #eab308;
+            --hard-color: #ef4444;
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .user-stats {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: rgba(15, 23, 42, 0.6);
+            padding: 8px 16px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .xp-bar-container {
+            width: 100px;
+            height: 8px;
+            background: #334155;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .xp-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            transition: width 0.4s ease;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem 2rem 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--accent-blue);
+            color: var(--bg-dark);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge.inicial { background: rgba(34, 197, 94, 0.2); color: var(--easy-color); }
+        .badge.intermediario { background: rgba(234, 179, 8, 0.2); color: var(--medium-color); }
+        .badge.avancado { background: rgba(239, 68, 68, 0.2); color: var(--hard-color); }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .card-concept {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(15, 23, 42, 0.8);
+            padding: 4px 8px;
+            border-radius: 6px;
+            color: var(--accent-blue);
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .card-body {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-action-btn {
+            width: 100%;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-blue);
+            border: 1px solid var(--accent-blue);
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .card-action-btn:hover {
+            background: var(--accent-blue);
+            color: var(--bg-dark);
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 1rem;
+        }
+
+        .btn-complete {
+            background: transparent;
+            border: 1px solid var(--easy-color);
+            color: var(--easy-color);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            font-size: 0.85rem;
+        }
+
+        .btn-complete:hover {
+            background: var(--easy-color);
+            color: var(--bg-dark);
+        }
+
+        .card.completed .btn-complete {
+            background: var(--easy-color);
+            color: var(--bg-dark);
+        }
+
+        /* Modal Details */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2rem;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1.2rem; right: 1.2rem;
+            background: none; border: none;
+            color: var(--text-muted);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        .modal-section {
+            margin-top: 1.5rem;
+            background: rgba(15, 23, 42, 0.5);
+            padding: 1.2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .modal-section h4 {
+            color: var(--accent-blue);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.05rem;
+        }
+
+        .step-list {
+            list-style: none;
+        }
+
+        .step-list li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .step-list li::before {
+            content: "➔";
+            position: absolute;
+            left: 0;
+            color: var(--accent-purple);
+        }
+
+        pre {
+            background: var(--bg-dark);
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            overflow-x: auto;
+            color: var(--accent-blue);
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px; right: 20px;
+            background: var(--accent-purple);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 2000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-code"></i> PythonQuest
+        </div>
+        <div class="user-stats">
+            <div class="stat-item">
+                <i class="fa-solid fa-trophy" style="color: #eab308;"></i>
+                <span id="level-display">Nível 1 (Novato)</span>
+            </div>
+            <div class="stat-item">
+                <i class="fa-solid fa-bolt" style="color: #38bdf8;"></i>
+                <span id="xp-display">0 XP</span>
+            </div>
+            <div class="xp-bar-container">
+                <div class="xp-bar-fill" id="xp-bar"></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <h1>Guia de Desenvolvimento e Soluções</h1>
+            <p>Clique em <b>"Ver Desenvolvimento e Solução"</b> para analisar o passo a passo lógico, os conceitos envolvidos e o código fonte de cada projeto.</p>
+        </section>
+
+        <div class="filter-container">
+            <button class="filter-btn active" onclick="filterProjects('all')">Todos os Projetos</button>
+            <button class="filter-btn" onclick="filterProjects('inicial')">🟢 Inicial</button>
+            <button class="filter-btn" onclick="filterProjects('intermediario')">🟡 Intermediário</button>
+            <button class="filter-btn" onclick="filterProjects('avancado')">🔴 Avançado</button>
+        </div>
+
+        <div class="grid" id="project-grid"></div>
+    </div>
+
+    <!-- Modal para Exibição do Desenvolvimento e Solução -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <h2 id="modal-title" style="margin-bottom: 0.2rem;"></h2>
+            <span id="modal-concept" class="card-concept"></span>
+            
+            <!-- Desenvolvimento / Passo a Passo -->
+            <div class="modal-section">
+                <h4><i class="fa-solid fa-list-check"></i> Desenvolvimento Lógico (Passo a Passo)</h4>
+                <ul class="step-list" id="modal-steps"></ul>
+            </div>
+
+            <!-- Código Solução -->
+            <div class="modal-section">
+                <h4><i class="fa-solid fa-code"></i> Código Solução Completo</h4>
+                <pre><code id="modal-code"></code></pre>
+            </div>
+
+            <!-- Explicação do Código -->
+            <div class="modal-section">
+                <h4><i class="fa-solid fa-microscope"></i> Explicação do Funcionamento</h4>
+                <p id="modal-explanation" style="color: var(--text-muted); font-size: 0.95rem;"></p>
+            </div>
+            
+            <div id="modal-challenge" style="margin-top: 1rem; padding: 10px; background: rgba(168, 85, 247, 0.1); border-radius: 8px; font-size: 0.9rem; color: var(--accent-purple);"></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">+100 XP Conquistado!</div>
+
+    <script>
+        const projects = [
+            {
+                id: 1,
+                title: "Meu Primeiro Programa",
+                stage: "inicial",
+                badgeText: "🟢 Inicial",
+                concept: "print()",
+                desc: "Exibir texto diretamente no terminal e entender o comando básico de saída de dados.",
+                steps: [
+                    "Acessar o ambiente de execução Python (Replit, VS Code ou Colab).",
+                    "Escrever a função de saída nativa print().",
+                    "Inserir o texto de mensagem entre aspas (String).",
+                    "Executar o arquivo para visualizar o resultado no console."
+                ],
+                code: `# Projeto 1: Meu Primeiro Programa\n\n# Imprime uma mensagem de texto simples\nprint("Olá, Mundo! Estou aprendendo Python.")\n\n# Imprime mensagens com linhas separadas\nprint("Escola Secundária")\nprint("Ano Letivo: 2026")`,
+                explanation: "A função print() pega qualquer valor inserido entre seus parênteses e o exibe no terminal.Textos simples precisam estar delimitados por aspas duplas (\" \") ou simples (' ').",
+                challenge: "💡 Desafio Extra: Tente imprimir uma mensagem que ocupe três linhas na tela usando três chamadas de print().",
+                xp: 100
+            },
+            {
+                id: 2,
+                title: "Calculadora de Idade",
+                stage: "inicial",
+                badgeText: "🟢 Inicial",
+                concept: "variáveis",
+                desc: "Criar um script que leia o ano de nascimento do usuário e calcule sua idade atual.",
+                steps: [
+                    "Usar input() para pedir ao usuário seu ano de nascimento.",
+                    "Converter o valor recebido de texto (String) para número (Inteiro) com int().",
+                    "Criar uma variável para armazenar o ano atual.",
+                    "Efetuar a subtração (ano_atual - ano_nascimento).",
+                    "Exibir a idade formatada com f-string."
+                ],
+                code: `# Projeto 2: Calculadora de Idade\n\n# Entrada de dados do usuário\nano_nascimento = int(input("Em que ano você nasceu? "))\n\n# Processamento de dados\nano_atual = 2026\nidade = ano_atual - ano_nascimento\n\n# Saída do resultado\nprint(f"Em {ano_atual}, você tem ou completará {idade} anos!")`,
+                explanation: "Variáveis funcionam como caixas para armazenar informações. O comando input() lê o texto digitado pelo usuário, e int() converte o texto para número inteiro para podermos fazer operações matemáticas.",
+                challenge: "💡 Desafio Extra: Pergunte também o mês de nascimento e determine se o usuário já fez aniversário neste ano.",
+                xp: 100
+            },
+            {
+                id: 3,
+                title: "Média Escolar",
+                stage: "inicial",
+                badgeText: "🟢 Inicial",
+                concept: "operações",
+                desc: "Receber duas ou mais notas escolares e calcular a média aritmética do aluno.",
+                steps: [
+                    "Pedir duas notas decimais usando float(input()).",
+                    "Somar as duas notas dentro de parênteses.",
+                    "Dividir o valor acumulado por 2.",
+                    "Exibir o resultado limitado a 1 casa decimal."
+                ],
+                code: `# Projeto 3: Média Escolar\n\n# Entrada de notas com suporte a números decimais\nnota1 = float(input("Digite a primeira nota: "))\nnota2 = float(input("Digite a segunda nota: "))\n\n# Cálculo da média (Atenção aos parênteses para precedência)\nmedia = (nota1 + nota2) / 2\n\n# Exibição com formatação de 1 casa decimal\nprint(f"Sua média final foi: {media:.1f}")`,
+                explanation: "Usamos float() para aceitar números com vírgula/ponto (ex: 7.5). Os parênteses na operação (nota1 + nota2) garantem que a soma aconteça antes da divisão por 2.",
+                challenge: "💡 Desafio Extra: Adicione 4 notas e aplique pesos diferentes para cada uma delas.",
+                xp: 100
+            },
+            {
+                id: 4,
+                title: "Aprovado ou Reprovado",
+                stage: "intermediario",
+                badgeText: "🟡 Intermediário",
+                concept: "if / else",
+                desc: "Determinar a situação do estudante com base na sua nota e estruturas de controle.",
+                steps: [
+                    "Receber a média final do estudante.",
+                    "Usar a instrução if para testar se a nota é igual ou maior a 7.0.",
+                    "Usar elif para verificar se a nota está entre 5.0 e 6.9 (Recuperação).",
+                    "Usar else para notas abaixo de 5.0 (Reprovado)."
+                ],
+                code: `# Projeto 4: Aprovado ou Reprovado\n\nmedia = float(input("Digite a sua média final: "))\n\n# Estrutura condicional\nif media >= 7.0:\n    print("Situação: APROVADO! 🎉")\nelif media >= 5.0:\n    print("Situação: RECUPERAÇÃO. ⚠️")\nelse:\n    print("Situação: REPROVADO. ❌")`,
+                explanation: "O fluxo do programa se divide usando tomadas de decisão. O Python verifica cada bloco do topo para baixo e executa apenas a instrução da primeira condição verdadeira.",
+                challenge: "💡 Desafio Extra: Peça também a frequência do aluno (%) e exija no mínimo 75% para ser aprovado.",
+                xp: 150
+            },
+            {
+                id: 5,
+                title: "Quiz Interativo",
+                stage: "intermediario",
+                badgeText: "🟡 Intermediário",
+                concept: "condições",
+                desc: "Construir um questionário simples que valida a resposta fornecida pelo usuário.",
+                steps: [
+                    "Exibir a pergunta e as opções disponíveis no console.",
+                    "Capturar a resposta do usuário.",
+                    "Tratar maiúsculas/minúsculas usando .lower() ou .strip().",
+                    "Verificar se a resposta bate com o gabarito e somar pontos."
+                ],
+                code: `# Projeto 5: Quiz de Conhecimentos Geral\n\nprint("--- QUIZ DE PYTHON ---")\nprint("Qual comando é utilizado para exibir mensagens no terminal?")\nprint("a) input()\nb) print()\nc) import()")\n\nresposta = input("Sua opção (a, b ou c): ").strip().lower()\n\nif resposta == "b":\n    print("Resposta Correta! +10 pontos.")\nelse:\n    print("Ops! A resposta correta era a opção 'b'.")`,
+                explanation: "Utilizamos operadores de comparação como == (igualdade). O método .strip().lower() remove espaços acidentais e transforma o texto digitado em minúsculo para evitar erros de validação.",
+                challenge: "💡 Desafio Extra: Crie 3 perguntas em sequência e exiba um placar final de acertos.",
+                xp: 150
+            },
+            {
+                id: 6,
+                title: "Jogo de Adivinhação",
+                stage: "intermediario",
+                badgeText: "🟡 Intermediário",
+                concept: "while",
+                desc: "Criar um laço de repetição no qual o programa pede chutes até o usuário acertar o número secreto.",
+                steps: [
+                    "Importar a biblioteca random do Python.",
+                    "Gerar um número aleatório entre 1 e 100 com randint().",
+                    "Iniciar um loop while que se repete enquanto o palpite for diferente do número.",
+                    "Dar dicas se o número secreto é maior ou menor que o chute."
+                ],
+                code: `# Projeto 6: Jogo de Adivinhação\nimport random\n\nsecreto = random.randint(1, 100)\npalpite = 0\ntentativas = 0\n\nprint("Adivinhe o número entre 1 e 100!")\n\nwhile palpite != secreto:\n    palpite = int(input("Digite o seu palpite: "))\n    tentativas += 1\n    \n    if palpite < secreto:\n        print("Mais alto... Tente novamente!")\n    elif palpite > secreto:\n        print("Mais baixo... Tente novamente!")\n\nprint(f"Parabéns! Você acertou o número {secreto} em {tentativas} tentativas!")`,
+                explanation: "O loop while repete o bloco de código indefinidamente até que uma condição específica (palpite == secreto) se torne verdadeira para interromper a execução.",
+                challenge: "💡 Desafio Extra: Estabeleça um limite máximo de 7 tentativas para o jogador.",
+                xp: 150
+            },
+            {
+                id: 7,
+                title: "Lista de Compras",
+                stage: "intermediario",
+                badgeText: "🟡 Intermediário",
+                concept: "listas",
+                desc: "Gerenciar um conjunto dinâmico de elementos em uma lista (adicionar, listar e remover).",
+                steps: [
+                    "Declarar uma lista vazia compras = [].",
+                    "Montar um menu com loop para o usuário escolher ações.",
+                    "Adicionar elementos à lista com .append().",
+                    "Exibir todos os itens cadastrados utilizando um laço for."
+                ],
+                code: `# Projeto 7: Gerenciador de Lista de Compras\nlista = []\n\nwhile True:\n    item = input("Digite um item para comprar (ou 'sair' para encerrar): ")\n    if item.lower() == 'sair':\n        break\n    lista.append(item)\n    print(f"'{item}' adicionado!")\n\nprint("\n--- SUA LISTA FINAL ---")\nfor i, produto in enumerate(lista, 1):\n    print(f"{i}. {produto}")`,
+                explanation: "Listas ([]) guardam vários valores em uma única variável. O método .append() insere novos valores no fim da lista e o laço for varre cada elemento para exibição.",
+                challenge: "💡 Desafio Extra: Adicione uma funcionalidade para remover itens específicos da lista.",
+                xp: 150
+            },
+            {
+                id: 8,
+                title: "Sistema Escolar",
+                stage: "avancado",
+                badgeText: "🔴 Avançado",
+                concept: "funções",
+                desc: "Organizar o código de forma modular reutilizando blocos de rotinas com funções (def).",
+                steps: [
+                    "Criar a função calcular_media(notas) que recebe uma lista de números e devolve a média.",
+                    "Criar a função verificar_situacao(media) que retorna o status em texto.",
+                    "Organizar dados em um dicionário de estudantes.",
+                    "Iterar sobre o dicionário e chamar as funções criadas."
+                ],
+                code: `# Projeto 8: Sistema Escolar Modularizado\n\ndef calcular_media(notas):\n    return sum(notas) / len(notas)\n\ndef verificar_situacao(media):\n    return "Aprovado" if media >= 7.0 else "Reprovado"\n\n# Banco de dados fictício (Dicionário de alunos)\nturma = {\n    "Ana Silva": [8.5, 9.0, 7.5],\n    "Lucas Costa": [5.0, 4.5, 6.0],\n    "Carla Dias": [9.5, 10.0, 9.0]\n}\n\nfor aluno, notas in turma.items():\n    med = calcular_media(notas)\n    status = verificar_situacao(med)\n    print(f"Aluno(a): {aluno:<12} | Média: {med:.1f} | Status: {status}")`,
+                explanation: "Funções (def) evitam a repetição de código (princípio DRY - Don't Repeat Yourself). Elas recebem parâmetros de entrada e usam a instrução return para devolver o resultado.",
+                challenge: "💡 Desafio Extra: Permita ao professor cadastrar novos alunos e notas dinamicamente.",
+                xp: 200
+            },
+            {
+                id: 9,
+                title: "Análise de Dados Escolar",
+                stage: "avancado",
+                badgeText: "🔴 Avançado",
+                concept: "CSV / Pandas",
+                desc: "Manipular arquivos de dados reais, gerar estatísticas de desempenho da turma com Pandas.",
+                steps: [
+                    "Importar a biblioteca de análise de dados pandas.",
+                    "Simular ou carregar um arquivo estruturado de formato CSV.",
+                    "Exibir métricas gerais da turma (média, maior e menor nota) usando .describe().",
+                    "Filtrar apenas os alunos aprovados na disciplina."
+                ],
+                code: `# Projeto 9: Análise de Dados de Desempenho Escolar\nimport pandas as pd\n\n# Criando um DataFrame com dados escolares\ndados = {\n    'Aluno': ['Beatriz', 'Carlos', 'Daniela', 'Eduardo', 'Fernanda'],\n    'Faltas': [2, 8, 1, 0, 5],\n    'Nota_Final': [8.5, 4.2, 9.1, 7.0, 6.2]\n}\n\ndf = pd.DataFrame(dados)\n\nprint("--- ESTATÍSTICAS DA TURMA ---")\nprint(df.describe())\n\nprint("\n--- ALUNOS COM NOTA ACIMA DE 7.0 ---")\naprovados = df[df['Nota_Final'] >= 7.0]\nprint(aprovados[['Aluno', 'Nota_Final']])`,
+                explanation: "A biblioteca Pandas possibilita a leitura e manipulação eficiente de grande volume de dados organizados em tabelas chamadas DataFrames, amplamente utilizadas na ciência de dados.",
+                challenge: "💡 Desafio Extra: Gere um gráfico de barras das notas usando a biblioteca matplotlib.",
+                xp: 200
+            },
+            {
+                id: 10,
+                title: "Projeto com IA",
+                stage: "avancado",
+                badgeText: "🔴 Avançado",
+                concept: "dados + Python",
+                desc: "Criar um modelo simplificado de processamento de linguagem para classificação de texto.",
+                steps: [
+                    "Definir bases de dados de termos com carga emocional (positiva/negativa).",
+                    "Receber frases de avaliação dos estudantes sobre uma aula.",
+                    "Analisar e pontuar as palavras contidas na frase.",
+                    "Classificar o sentimento geral como Positivo, Negativo ou Neutro."
+                ],
+                code: `# Projeto 10: Classificador de Sentimento Simples (IA Baseada em Regras)\n\ndef analisar_sentimento(texto):\n    palavras_positivas = ['excelente', 'bom', 'legal', 'ótimo', 'adoro', 'fácil']\n    palavras_negativas = ['difícil', 'ruim', 'chato', 'péssimo', 'odeio', 'confuso']\n    \n    pontos = 0\n    palavras = texto.lower().split()\n    \n    for p in palavras:\n        if p in palavras_positivas:\n            pontos += 1\n        elif p in palavras_negativas:\n            pontos -= 1\n            \n    if pontos > 0:\n        return "Sentimento: POSITIVO 😊"\n    elif pontos < 0:\n        return "Sentimento: NEGATIVO 🙁"\n    else:\n        return "Sentimento: NEUTRO 😐"\n\n# Testando o modelo de análise\navaliacao = input("Como foi a aula de hoje? ")\nresultado = analisar_sentimento(avaliacao)\nprint(resultado)`,
+                explanation: "Processamento de Linguagem Natural (PLN) permite analisar o significado de textos. Este modelo simples atribui valores numéricos para palavras no texto para prever seu sentimento.",
+                challenge: "💡 Desafio Extra: Conecte o código com a API gratuita da OpenAI usando a biblioteca openai.",
+                xp: 250
+            }
+        ];
+
+        let userXP = parseInt(localStorage.getItem('userXP')) || 0;
+        let completedProjects = JSON.parse(localStorage.getItem('completedProjects')) || [];
+
+        function renderProjects(filter = 'all') {
+            const grid = document.getElementById('project-grid');
+            grid.innerHTML = '';
+
+            projects.forEach(p => {
+                if(filter !== 'all' && p.stage !== filter) return;
+                const isCompleted = completedProjects.includes(p.id);
+
+                const card = document.createElement('div');
+                card.className = `card ${isCompleted ? 'completed' : ''}`;
+                card.innerHTML = `
+                    <div>
+                        <div class="card-header">
+                            <span class="badge ${p.stage}">${p.badgeText}</span>
+                            <span style="font-size:0.8rem; font-weight:700; color:var(--accent-purple);">+${p.xp} XP</span>
+                        </div>
+                        <h3 class="card-title">${p.title}</h3>
+                        <span class="card-concept">${p.concept}</span>
+                        <p class="card-body">${p.desc}</p>
+                    </div>
+                    <div>
+                        <button class="card-action-btn" onclick="openModal(${p.id})">
+                            <i class="fa-solid fa-book-open"></i> Ver Desenvolvimento e Solução
+                        </button>
+                        <div class="card-footer">
+                            <span style="font-size:0.8rem; color:var(--text-muted);">Progresso:</span>
+                            <button class="btn-complete" onclick="toggleComplete(${p.id})">
+                                ${isCompleted ? '<i class="fa-solid fa-check"></i> Concluído' : 'Marcar Concluído'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function updateStats() {
+            document.getElementById('xp-display').innerText = `${userXP} XP`;
+            let level = 1;
+            let levelTitle = "Novato";
+            if (userXP >= 300) { level = 2; levelTitle = "Aprendiz"; }
+            if (userXP >= 700) { level = 3; levelTitle = "Coder"; }
+            if (userXP >= 1200) { level = 4; levelTitle = "Dev Python"; }
+            if (userXP >= 1700) { level = 5; levelTitle = "Mestre do Código"; }
+
+            document.getElementById('level-display').innerText = `Nível ${level} (${levelTitle})`;
+            document.getElementById('xp-bar').style.width = `${Math.min((userXP / 1700) * 100, 100)}%`;
+
+            localStorage.setItem('userXP', userXP);
+            localStorage.setItem('completedProjects', JSON.stringify(completedProjects));
+        }
+
+        function toggleComplete(id) {
+            const project = projects.find(p => p.id === id);
+            const index = completedProjects.indexOf(id);
+
+            if (index === -1) {
+                completedProjects.push(id);
+                userXP += project.xp;
+                showToast(`+${project.xp} XP! Excelente trabalho!`);
+            } else {
+                completedProjects.splice(index, 1);
+                userXP -= project.xp;
+            }
+
+            updateStats();
+            renderProjects(document.querySelector('.filter-btn.active').getAttribute('onclick').match(/'([^']+)'/)[1]);
+        }
+
+        function filterProjects(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderProjects(category);
+        }
+
+        function openModal(id) {
+            const p = projects.find(item => item.id === id);
+            document.getElementById('modal-title').innerText = p.title;
+            document.getElementById('modal-concept').innerText = `Conceito Base: ${p.concept}`;
+            
+            // Render steps
+            const stepsContainer = document.getElementById('modal-steps');
+            stepsContainer.innerHTML = '';
+            p.steps.forEach(step => {
+                const li = document.createElement('li');
+                li.innerText = step;
+                stepsContainer.appendChild(li);
+            });
+
+            document.getElementById('modal-code').innerText = p.code;
+            document.getElementById('modal-explanation').innerText = p.explanation;
+            document.getElementById('modal-challenge').innerText = p.challenge;
+
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.innerText = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target == modal) closeModal();
+        }
+
+        renderProjects();
+        updateStats();
+    </script>
+</body>
+</html>
