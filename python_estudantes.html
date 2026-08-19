@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PythonQuest - Jornada de Programação</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --accent-blue: #38bdf8;
+            --accent-purple: #a855f7;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --easy-color: #22c55e;
+            --medium-color: #eab308;
+            --hard-color: #ef4444;
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        /* Header & Sticky Gamification Bar */
+        header {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .user-stats {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: rgba(15, 23, 42, 0.6);
+            padding: 8px 16px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .xp-bar-container {
+            width: 100px;
+            height: 8px;
+            background: #334155;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .xp-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            transition: width 0.4s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Filter Controls */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--accent-blue);
+            color: var(--bg-dark);
+        }
+
+        /* Project Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge.inicial { background: rgba(34, 197, 94, 0.2); color: var(--easy-color); }
+        .badge.intermediario { background: rgba(234, 179, 8, 0.2); color: var(--medium-color); }
+        .badge.avancado { background: rgba(239, 68, 68, 0.2); color: var(--hard-color); }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-concept {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(15, 23, 42, 0.8);
+            padding: 4px 8px;
+            border-radius: 6px;
+            color: var(--accent-blue);
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .card-body {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 1rem;
+        }
+
+        .btn-complete {
+            background: transparent;
+            border: 1px solid var(--accent-blue);
+            color: var(--accent-blue);
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-complete:hover {
+            background: var(--accent-blue);
+            color: var(--bg-dark);
+        }
+
+        .card.completed .btn-complete {
+            background: var(--easy-color);
+            border-color: var(--easy-color);
+            color: var(--bg-dark);
+        }
+
+        /* Modal Code Preview */
+        .modal-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .modal-btn:hover { color: var(--text-light); }
+
+        /* Sections Title */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Gamification Alternatives Grid */
+        .gamify-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 4rem;
+        }
+
+        .gamify-card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.6), rgba(15, 23, 42, 0.8));
+            border-left: 4px solid var(--accent-purple);
+            padding: 1.2rem;
+            border-radius: 8px;
+        }
+
+        .gamify-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-purple);
+        }
+
+        /* Resources / Where to Learn */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .resource-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .resource-icon {
+            font-size: 2rem;
+            color: var(--accent-blue);
+        }
+
+        .resource-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .resource-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .resource-link {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .resource-link:hover { text-decoration: underline; }
+
+        /* Modal Window */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            max-width: 600px;
+            width: 100%;
+            padding: 2rem;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            background: none; border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        pre {
+            background: var(--bg-dark);
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            overflow-x: auto;
+            color: #38bdf8;
+            margin-top: 1rem;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent-purple);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 2000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dynamic Header -->
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-code"></i> PythonQuest
+        </div>
+        <div class="user-stats">
+            <div class="stat-item">
+                <i class="fa-solid fa-trophy" style="color: #eab308;"></i>
+                <span id="level-display">Nível 1 (Novato)</span>
+            </div>
+            <div class="stat-item">
+                <i class="fa-solid fa-bolt" style="color: #38bdf8;"></i>
+                <span id="xp-display">0 XP</span>
+            </div>
+            <div class="xp-bar-container">
+                <div class="xp-bar-fill" id="xp-bar"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Aprenda Python Projetando</h1>
+            <p>Trilha progressiva e prática para alunos do 8º ano à 3ª série. Complete missões, ganhe XP e domine a linguagem mais popular do mundo!</p>
+        </section>
+
+        <!-- Filters -->
+        <div class="filter-container">
+            <button class="filter-btn active" onclick="filterProjects('all')">Todos os Projetos</button>
+            <button class="filter-btn" onclick="filterProjects('inicial')">🟢 Inicial</button>
+            <button class="filter-btn" onclick="filterProjects('intermediario')">🟡 Intermediário</button>
+            <button class="filter-btn" onclick="filterProjects('avancado')">🔴 Avançado</button>
+        </div>
+
+        <!-- Project Grid -->
+        <div class="grid" id="project-grid">
+            <!-- Dynamic JS Ingestion -->
+        </div>
+
+        <!-- Gamification Strategies Section -->
+        <h2 class="section-title"><i class="fa-solid fa-gamepad" style="color: var(--accent-purple);"></i> Formas de Gamificar os Projetos</h2>
+        <div class="gamify-grid">
+            <div class="gamify-card">
+                <h3>🏆 Sistema de Selos & Badges</h3>
+                <p>Crie insígnias físicas ou digitais para marcos conquistados (ex: "Mestre dos Loops", "Caçador de Bugs").</p>
+            </div>
+            <div class="gamify-card">
+                <h3>⚔️ Duelos de Código (Speedrun)</h3>
+                <p>Alunos competem em duplas para ver quem resolve a lógica do projeto com menos linhas ou em menor tempo.</p>
+            </div>
+            <div class="gamify-card">
+                <h3>🤝 Code Review em Dupla</h3>
+                <p>Um aluno atua como "Mestre de Qualidade" testando o código do colega e atribuindo estrelas de otimização.</p>
+            </div>
+            <div class="gamify-card">
+                <h3>🚀 Feira de Projetos (Hackathon)</h3>
+                <p>Apresentação final onde os estudantes exibem variações autorais dos projetos avançados para a turma.</p>
+            </div>
+        </div>
+
+        <!-- Resources Section -->
+        <h2 class="section-title"><i class="fa-solid fa-compass" style="color: var(--accent-blue);"></i> Onde Aprender Mais</h2>
+        <div class="resources-grid">
+            
+            <div class="resource-card">
+                <div class="resource-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                <div class="resource-info">
+                    <h4>SoloLearn & Mimo</h4>
+                    <p>Aplicativos de celular gamificados com lições diárias de 5 minutos.</p>
+                    <span class="badge" style="background:rgba(255,255,255,0.1)">App Mobile</span>
+                </div>
+            </div>
+
+            <div class="resource-card">
+                <div class="resource-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                <div class="resource-info">
+                    <h4>Replit / Google Colab</h4>
+                    <p>Plataformas na WEB para programar Python direto do navegador sem instalar nada.</p>
+                    <a href="https://colab.research.google.com/" target="_blank" class="resource-link">Acessar Google Colab →</a>
+                </div>
+            </div>
+
+            <div class="resource-card">
+                <div class="resource-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="resource-info">
+                    <h4>Curso em Vídeo (Gustavo Guanabara)</h4>
+                    <p>Canal gratuito no YouTube com a melhor didática de Python em português.</p>
+                    <a href="https://www.youtube.com/c/CursoemVídeo" target="_blank" class="resource-link">Assistir no YouTube →</a>
+                </div>
+            </div>
+
+            <div class="resource-card">
+                <div class="resource-icon"><i class="fa-solid fa-brain"></i></div>
+                <div class="resource-info">
+                    <h4>Python Brasil (Wiki)</h4>
+                    <p>Exercícios sequenciais para praticar desde estruturas básicas até classes.</p>
+                    <a href="https://wiki.python.org.br/EstruturaDeDecisao" target="_blank" class="resource-link">Ver Lista de Exercícios →</a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Modal for Code Preview -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <h3 id="modal-title">Título do Projeto</h3>
+            <p id="modal-desc" style="color: var(--text-muted); margin-top: 0.5rem;"></p>
+            <pre><code id="modal-code"># Exemplo em Python</code></pre>
+            <div style="margin-top: 1rem; font-size: 0.85rem; color: var(--accent-purple);" id="modal-challenge">
+                <!-- Challenge snippet -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">+100 XP Conquistado!</div>
+
+    <script>
+        // Project Database
+        const projects = [
+            {
+                id: 1,
+                title: "Meu Primeiro Programa",
+                stage: "inicial",
+                badgeText: "🟢 Inicial",
+                concept: "print()",
+                desc: "Crie um script que exiba uma mensagem personalizada de boas-vindas na tela.",
+                code: `# Meu Primeiro Programa\nnome = "Estudante"\nprint("Olá, " + nome + "! Bem-vindo ao mundo do Python!")`,
+                challenge: "💡 Desafio Extra: Faça o programa imprimir três frases diferentes usando um único print().",
+                xp: 100
+            },
+            {
+                id: 2,
+                title: "Calculadora de Idade",
+                stage: "inicial",
+                badgeText: "🟢 Inicial",
+                concept: "variáveis",
+                desc: "Solicite o ano de nascimento do usuário e calcule a idade atual.",
+                code: `# Calculadora de Idade\nano_nascimento = int(input("Em que ano você nasceu? "))\nano_atual = 2026\nidade = ano_atual - ano_nascimento\nprint(f"Você tem ou fará {idade} anos!")`,
+                challenge: "💡 Desafio Extra: Calcule também aproximadamente quantos dias a pessoa já viveu.",
+                xp: 100
+            },
+            {
+                id: 3,
+                title: "Média Escolar",
+                stage: "inicial",
+                badgeText: "🟢 Inicial",
+                concept: "operações",
+                desc: "Receba 4 notas bimestrais de um aluno e apresente a média aritmética.",
+                code: `# Média Escolar\nn1 = float(input("Nota 1: "))\nn2 = float(input("Nota 2: "))\nmedia = (n1 + n2) / 2\nprint(f"A sua média é: {media:.1f}")`,
+                challenge: "💡 Desafio Extra: Adicione pesos diferentes para cada nota.",
+                xp: 100
+            },
+            {
+                id: 4,
+                title: "Aprovado ou Reprovado",
+                stage: "intermediario",
+                badgeText: "🟡 Intermediário",
+                concept: "if/else",
+                desc: "Valide se a média calculated atinge a nota de corte (ex: 7.0) para aprovação.",
+                code: `media = 6.5\nif media >= 7.0:\n    print("Aprovado! 🎉")\nelif media >= 5.0:\n    print("Recuperação! ⚠️")\nelse:\n    print("Reprovado. ❌")`,
+                challenge: "💡 Desafio Extra: Adicione validação de porcentagem de presença escolar.",
+                xp: 150
+            },
+            {
+                id: 5,
+                title: "Quiz Interativo",
+                stage: "intermediario",
+                badgeText: "🟡 Intermediário",
+                concept: "condições",
+                desc: "Crie um jogo de perguntas e respostas sobre conhecimentos gerais ou da disciplina.",
+                code: `print("Quanto é 2 + 2 * 2?")\nresposta = int(input("Sua resposta: "))\nif resposta == 6:\n    print("Correto!")\nelse:\n    print("Que pena, resposta incorreta.")`,
+                challenge: "💡 Desafio Extra: Crie uma pontuação final para um quiz de 5 perguntas.",
+                xp: 150
+            },
+            {
+                id: 6,
+                title: "Jogo de Adivinhação",
+                stage: "intermediario",
+                badgeText: "🟡 Intermediário",
+                concept: "while",
+                desc: "O computador gera um número secreto e o aluno deve adivinhar até acertar.",
+                code: `import random\nsecreto = random.randint(1, 10)\ntentativa = 0\nwhile tentativa != secreto:\n    tentativa = int(input("Adivinhe o número (1-10): "))\nprint("Parabéns, você acertou!")`,
+                challenge: "💡 Desafio Extra: Mostre se o chute foi maior ou menor que o número secreto.",
+                xp: 150
+            },
+            {
+                id: 7,
+                title: "Lista de Compras",
+                stage: "intermediario",
+                badgeText: "🟡 Intermediário",
+                concept: "listas",
+                desc: "Crie um programa que permite adicionar, remover e listar itens dinamicamente.",
+                code: `compras = ["Maçã", "Pão", "Leite"]\ncompras.append("Café")\nfor item in compras:\n    print(f"- {item}")`,
+                challenge: "💡 Desafio Extra: Impedir a adição de itens duplicados na lista.",
+                xp: 150
+            },
+            {
+                id: 8,
+                title: "Sistema Escolar",
+                stage: "avancado",
+                badgeText: "🔴 Avançado",
+                concept: "funções",
+                desc: "Estruture um sistema com funções reutilizáveis para cadastrar alunos e calcular dados.",
+                code: `def calcular_media(notas):\n    return sum(notas) / len(notas)\n\nalunos = {"Ana": [8, 9, 7], "Pedro": [5, 6, 4]}\nfor nome, notas in alunos.items():\n    print(f"{nome}: Média {calcular_media(notas):.1f}")`,
+                challenge: "💡 Desafio Extra: Crie um menu interativo de cadastro via terminal.",
+                xp: 200
+            },
+            {
+                id: 9,
+                title: "Análise de Dados",
+                stage: "avancado",
+                badgeText: "🔴 Avançado",
+                concept: "CSV/Pandas",
+                desc: "Leia uma planilha ou dados escolares reais para extrair estatísticas e gráficos simples.",
+                code: `# Requer library externa\nimport pandas as pd\n# dados = pd.read_csv("notas.csv")\n# print(dados.describe())`,
+                challenge: "💡 Desafio Extra: Plote um gráfico de barras da média das turmas usando Matplotlib.",
+                xp: 200
+            },
+            {
+                id: 10,
+                title: "Projeto com IA",
+                stage: "avancado",
+                badgeText: "🔴 Avançado",
+                concept: "dados + Python",
+                desc: "Integre uma API de IA ou crie um classificador simples de sentimentos para textos.",
+                code: `# Exemplo conceitual\ndef analisar_sentimento(texto):\n    palavras_positivas = ["ótimo", "bom", "excelente"]\n    if any(p in texto.lower() for p in palavras_positivas):\n        return "Positivo 😊"\n    return "Neutro/Negativo 😐"\n\nprint(analisar_sentimento("Este projeto é ótimo!"))`,
+                challenge: "💡 Desafio Extra: Conecte o script com a API gratuita da OpenAI ou HuggingFace.",
+                xp: 250
+            }
+        ];
+
+        // User State
+        let userXP = parseInt(localStorage.getItem('userXP')) || 0;
+        let completedProjects = JSON.parse(localStorage.getItem('completedProjects')) || [];
+
+        // Render Cards
+        function renderProjects(filter = 'all') {
+            const grid = document.getElementById('project-grid');
+            grid.innerHTML = '';
+
+            projects.forEach(p => {
+                if(filter !== 'all' && p.stage !== filter) return;
+
+                const isCompleted = completedProjects.includes(p.id);
+
+                const card = document.createElement('div');
+                card.className = `card ${isCompleted ? 'completed' : ''}`;
+                card.innerHTML = `
+                    <div>
+                        <div class="card-header">
+                            <span class="badge ${p.stage}">${p.badgeText}</span>
+                            <button class="modal-btn" onclick="openModal(${p.id})" title="Ver Código"><i class="fa-solid fa-code"></i></button>
+                        </div>
+                        <h3 class="card-title">${p.title}</h3>
+                        <span class="card-concept">${p.concept}</span>
+                        <p class="card-body">${p.desc}</p>
+                    </div>
+                    <div class="card-footer">
+                        <span style="font-size:0.85rem; font-weight:600; color:var(--accent-purple);">+${p.xp} XP</span>
+                        <button class="btn-complete" onclick="toggleComplete(${p.id})">
+                            ${isCompleted ? '<i class="fa-solid fa-check"></i> Concluído' : 'Marcar Concluído'}
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Gamification Progress Updates
+        function updateStats() {
+            document.getElementById('xp-display').innerText = `${userXP} XP`;
+            
+            // Level Logic
+            let level = 1;
+            let levelTitle = "Novato";
+            if (userXP >= 300) { level = 2; levelTitle = "Aprendiz"; }
+            if (userXP >= 700) { level = 3; levelTitle = "Coder"; }
+            if (userXP >= 1200) { level = 4; levelTitle = "Dev Python"; }
+            if (userXP >= 1700) { level = 5; levelTitle = "Mestre do Código"; }
+
+            document.getElementById('level-display').innerText = `Nível ${level} (${levelTitle})`;
+
+            // XP Bar Percentage (Max level threshold 1700)
+            const maxXP = 1700;
+            const percentage = Math.min((userXP / maxXP) * 100, 100);
+            document.getElementById('xp-bar').style.width = `${percentage}%`;
+
+            // Save to LocalStorage
+            localStorage.setItem('userXP', userXP);
+            localStorage.setItem('completedProjects', JSON.stringify(completedProjects));
+        }
+
+        function toggleComplete(id) {
+            const project = projects.find(p => p.id === id);
+            const index = completedProjects.indexOf(id);
+
+            if (index === -1) {
+                completedProjects.push(id);
+                userXP += project.xp;
+                showToast(`+${project.xp} XP! Excelente trabalho!`);
+            } else {
+                completedProjects.splice(index, 1);
+                userXP -= project.xp;
+            }
+
+            updateStats();
+            renderProjects(document.querySelector('.filter-btn.active').getAttribute('onclick').match(/'([^']+)'/)[1]);
+        }
+
+        // Filter functionality
+        function filterProjects(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderProjects(category);
+        }
+
+        // Modal Handlers
+        function openModal(id) {
+            const project = projects.find(p => p.id === id);
+            document.getElementById('modal-title').innerText = project.title;
+            document.getElementById('modal-desc').innerText = project.desc;
+            document.getElementById('modal-code').innerText = project.code;
+            document.getElementById('modal-challenge').innerText = project.challenge;
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.innerText = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Close Modal on Outside Click
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target == modal) closeModal();
+        }
+
+        // Initialize Page
+        renderProjects();
+        updateStats();
+    </script>
+</body>
+</html>
